@@ -4,7 +4,10 @@ import importlib
 from pathlib import Path
 from typing import Protocol
 
-__all__ = ["ConverterProtocol", "ConverterRegistry", "FORMAT_EXT", "normalise"]
+import h5py
+import numpy as np
+
+__all__ = ["ConverterProtocol", "ConverterRegistry", "FORMAT_EXT", "FrameReaderProtocol", "find_hdf5_dataset", "normalise"]
 
 # Extension mapping
 FORMAT_EXT: dict[str, list[str]] = {
@@ -15,11 +18,35 @@ FORMAT_EXT: dict[str, list[str]] = {
 # Reverse extension mapping
 EXT_TO_FORMAT: dict[str, str] = {ext: format for format, extensions in FORMAT_EXT.items() for ext in extensions}
 
+HDF5_DATA_PATHS: tuple[str, ...] = (
+    "entry/data/data",
+    "entry/instrument/detector/data",
+)
+
 
 def normalise(format: str) -> str:
     """Strip leading dot and lowercase."""
     key = format.lstrip(".").lower()
     return EXT_TO_FORMAT.get(key, key)
+
+
+def find_hdf5_dataset(file: h5py.File) -> np.ndarray | None:
+    """Looks for the dataset in a hdf5 file."""
+    for entry in HDF5_DATA_PATHS:
+        node = file.get(entry)
+        if isinstance(node, h5py.Dataset) and node.ndim in (2, 3):
+            return node[...]
+
+    best = None
+
+    def _visitor(_, obj):
+        nonlocal best
+        if isinstance(obj, h5py.Dataset) and obj.ndim in (2, 3):
+            if best is None or obj.size > best.size:
+                best = obj
+
+    file.visititems(_visitor)
+    return best[...] if best is not None else None
 
 
 class ConverterProtocol(Protocol):
@@ -44,3 +71,7 @@ class ConverterRegistry:
     @classmethod
     def supported_targets(cls) -> list[str]:
         return sorted(cls._registry)
+
+
+class FrameReaderProtocol(Protocol):
+    def __call__(self, source: Path) -> list[np.ndarray]: ...

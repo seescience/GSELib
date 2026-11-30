@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.9] - 2026-11-03
+## [0.1.9] - 2026-11-30
 
 ### Added
 
@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added current hostname and username to sysinfo
 - Added a cross-platform file locking with a context manager
 - Added IOC process management using procServ/GNU Screen as backend
+- Added converters subpackages with convert subcommand
+- Added hdf5 dataset lookup and a frame reader protocol
 
 ## [0.1.8] - 2026-10-19
 
