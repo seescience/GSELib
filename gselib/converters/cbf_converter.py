@@ -20,11 +20,11 @@ class CBFConverter:
         "hdf5": HDF5FrameReader(),
     }
 
-    def write_frames(self, frames: list, basename: str, output_dir: Path, output_name: str | None, frame_number_width: int) -> None:
+    def write_frames(self, frames: list[tuple[np.ndarray, dict]], basename: str, output_dir: Path, output_name: str | None, frame_number_width: int) -> None:
         single = len(frames) == 1
         naming_stem = Path(output_name).stem if (output_name and not single) else basename
 
-        for i, frame in enumerate(frames):
+        for i, (frame, metadata) in enumerate(frames):
             if single and output_name:
                 name = output_name
             elif single:
@@ -37,6 +37,8 @@ class CBFConverter:
                 _log.warning(f"CBFConverter.write_frames: skipping existing file {directory}")
             else:
                 image = fabio.cbfimage.CbfImage(data=np.asarray(frame))
+                if metadata:
+                    image.header.update({k: str(v) for k, v in metadata.items()})
                 image.write(str(directory))
 
         _log.info(f"CBFConverter.write_frames: wrote {len(frames)} frame(s) to {output_dir}")

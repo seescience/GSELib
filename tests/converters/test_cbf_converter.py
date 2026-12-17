@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 try:
+    import fabio
     import h5py
     import numpy as np
 
@@ -21,6 +22,15 @@ def _write_hdf5(filepath: Path, frames: int = 1) -> None:
     with h5py.File(str(filepath), "w") as file:
         data = np.zeros((frames, 4, 4), dtype=np.uint32) if frames > 1 else np.zeros((4, 4), dtype=np.uint32)
         file.create_dataset("entry/data/data", data=data)
+
+
+def _write_hdf5_with_attrs(path: Path, frames: int = 1, numeric: dict | None = None) -> None:
+    with h5py.File(str(path), "w") as fh:
+        data = np.zeros((frames, 4, 4), dtype=np.uint32) if frames > 1 else np.zeros((4, 4), dtype=np.uint32)
+        fh.create_dataset("entry/data/data", data=data)
+        grp = fh.require_group("entry/instrument/NDAttributes")
+        for key, values in (numeric or {}).items():
+            grp.create_dataset(key, data=np.asarray(values, dtype=np.float64))
 
 
 def _convert(tmp_path, basename, **kwargs):
@@ -98,6 +108,31 @@ class TestCBFConverter:
             CBFConverter().convert(tmp_path, "f", "tif", tmp_path / "cbf")
         assert "unsupported source format" in caplog.text
         assert "hdf5" in caplog.text
+
+    def test_metadata_written_to_cbf_header(self, tmp_path):
+        _write_hdf5_with_attrs(tmp_path / "f.h5", numeric={"Omega": [45.0], "TwoTheta": [90.0]})
+        out = _convert(tmp_path, "f")
+        img = fabio.open(str(out / "f.cbf"))
+        header_contents = img.header.get("_array_data.header_contents", "")
+        assert "Omega" in header_contents
+        assert "TwoTheta" in header_contents
+
+    def test_metadata_written_to_cbf_header_multi_frame(self, tmp_path):
+        _write_hdf5_with_attrs(tmp_path / "f.h5", frames=2, numeric={"Omega": [10.0, 20.0]})
+        out = _convert(tmp_path, "f")
+        img0 = fabio.open(str(out / "f_000.cbf"))
+        img1 = fabio.open(str(out / "f_001.cbf"))
+        contents0 = img0.header.get("_array_data.header_contents", "")
+        contents1 = img1.header.get("_array_data.header_contents", "")
+        assert "Omega" in contents0
+        assert "10.0" in contents0
+        assert "20.0" in contents1
+
+    def test_no_metadata_no_header_error(self, tmp_path):
+        _write_hdf5(tmp_path / "f.h5")
+        out = _convert(tmp_path, "f")
+        img = fabio.open(str(out / "f.cbf"))
+        assert isinstance(img.header, dict)
 
 
 @needs_deps
