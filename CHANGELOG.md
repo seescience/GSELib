@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.9] - 2026-11-30
+## [0.1.9] - 2026-12-17
 
 ### Added
 
@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added IOC process management using procServ/GNU Screen as backend
 - Added converters subpackages with convert subcommand
 - Added hdf5 dataset lookup and a frame reader protocol
+- Added CBF Converter
 
 ## [0.1.8] - 2026-10-19
 

@@ -47,9 +47,9 @@ def run_converters_command(args) -> None:
 
     if provided_path.is_file():
         if output and _output_is_file(output=output, target=target):
-            converter(directory=provided_path.parent, basename=provided_path.stem, output_dir=output.parent, output_name=output.name, **kwargs)
+            converter.convert(directory=provided_path.parent, basename=provided_path.stem, output_dir=output.parent, output_name=output.name, **kwargs)
         else:
-            converter(directory=provided_path.parent, basename=provided_path.stem, output_dir=output or provided_path.parent / target, **kwargs)
+            converter.convert(directory=provided_path.parent, basename=provided_path.stem, output_dir=output or provided_path.parent / target, **kwargs)
 
     elif provided_path.is_dir():
         if output and _output_is_file(output=output, target=target):
@@ -62,7 +62,7 @@ def run_converters_command(args) -> None:
 
         out_dir = output or provided_path / target
         for source_file in sources:
-            converter(directory=provided_path, basename=source_file.stem, output_dir=out_dir, **kwargs)
+            converter.convert(directory=provided_path, basename=source_file.stem, output_dir=out_dir, **kwargs)
 
     else:
         sys.exit(f"error: {args.file!r} is not a file or directory")

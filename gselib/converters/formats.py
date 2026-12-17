@@ -50,13 +50,17 @@ def find_hdf5_dataset(file: h5py.File) -> np.ndarray | None:
 
 
 class ConverterProtocol(Protocol):
-    def __call__(
-        self, directory: Path | str, basename: str, source_format: str, output_dir: Path | str | None, output_name: str | None, frame_number_width: int
+    def convert(
+        self, directory: Path | str, basename: str, source_format: str, output_dir: Path | str, output_name: str | None = None, frame_number_width: int = 3
     ) -> None: ...
+
+    def run(self, args: dict) -> None: ...
 
 
 class ConverterRegistry:
-    _registry: dict[str, tuple[str, str]] = {"cbf": ("gselib.converters.cbf_converter", "convert_to_cbf")}
+    _registry: dict[str, tuple[str, str]] = {
+        "cbf": ("gselib.converters.cbf_converter", "CBFConverter"),
+    }
 
     @classmethod
     def get(cls, target: str) -> ConverterProtocol:
@@ -65,8 +69,8 @@ class ConverterRegistry:
         if entry is None:
             supported = ", ".join(sorted(cls._registry))
             raise KeyError(f"no converter registered for {target!r} - supported: {supported}")
-        module_path, func_name = entry
-        return getattr(importlib.import_module(module_path), func_name)
+        module_path, class_name = entry
+        return getattr(importlib.import_module(module_path), class_name)()
 
     @classmethod
     def supported_targets(cls) -> list[str]:
