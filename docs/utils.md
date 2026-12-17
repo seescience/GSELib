@@ -28,14 +28,14 @@ elif sysinfo.is_x86:
 # Raw values
 print(sysinfo.os_name)  # 'macos' | 'linux' | 'windows' | 'unknown'
 print(sysinfo.architecture)  # e.g. 'arm64', 'x86_64'
-print(sysinfo.ov_version)  # full platform string
+print(sysinfo.os_version)  # full platform string
 ```
 
 ### FileLock
 ```python
 from gselib.utils import FileLock, FileLockException
 
-# Context manager (recommened)
+# Context manager (recommended)
 with FileLock("/data/project.h5"):
     # exclusive access here
     ...
@@ -55,7 +55,7 @@ print(lock.lock_info)
 #### Handling timeouts
 ```python
 try:
-    with FileLock('data/project.h5', timeout=5.0)
+    with FileLock("data/project.h5", timeout=5.0):
         ...
 except FileLockException:
     print("Could not acquire lock within 5 seconds")

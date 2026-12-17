@@ -58,5 +58,5 @@ To use the GNU Screen instead, swap `ProcServManager` for `ScreenManager`, the i
 | `autorestart` | `True` | ProcServManager only |
 
 `procserv_bin` is a constructor argument on `ProcServManager(process_def, procserv_bin="procServ")`. The running user and host are taken from the 
-environment at runtime via `gselib.utils.sysinfo`. `port` and `autostart` are ignore by `ScreenManager`, do not set them when using the Screen backend.
+environment at runtime via `gselib.utils.sysinfo`. `port` and `autorestart` are ignored by `ScreenManager`, do not set them when using the Screen backend.
 
