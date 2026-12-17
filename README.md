@@ -12,9 +12,11 @@ A collection of tools for GSECARS/SEES.
 ## Installation
 
 ```bash
-pip install gselib          # base (no extras)
-pip install 'gselib[cloud]' # with Nextcloud support
-pip install 'gselib[all]'   # everything
+pip install gselib                # base (no extras)
+pip install 'gselib[cloud]'       # with Nextcloud support
+pip install 'gselib[logbook]'     # with Google Docs logbook support
+pip install 'gselib[converters]'  # with detector image conversion support
+pip install 'gselib[all]'         # everything
 ```
 
 ## Modules
@@ -24,6 +26,7 @@ pip install 'gselib[all]'   # everything
 | `gselib.cloud` | `gselib[cloud]` | [Cloud](https://seescience.github.io/GSELib/cloud) |
 | `gselib.ioc` | `no-extras` | [IOC](https://seescience.github.io/GSELib/ioc) |
 | `gselib.logbook` | `gselib[logbook]` | [Logbook](https://seescience.github.io/GSELib/logbook) |
+| `gselib.converters` | `gselib[converters]` | [Converters](https://seescience.github.io/GSELib/converters) |
 | `gselib.utils` | `no-extras` | [Utils](https://seescience.github.io/GSELib/utils) |
 
 ## Contribution

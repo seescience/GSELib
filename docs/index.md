@@ -5,10 +5,11 @@ A collection of tools for GSECARS/SEES.
 ## Installation
 
 ```bash
-pip install gselib            # base (no extras)
-pip install 'gselib[cloud]'   # with Nextcloud support
-pip install 'gselib[logbook]' # with Google Docs logbook support
-pip install 'gselib[all]'     # everything
+pip install gselib                # base (no extras)
+pip install 'gselib[cloud]'       # with Nextcloud support
+pip install 'gselib[logbook]'     # with Google Docs logbook support
+pip install 'gselib[converters]'  # with detector image conversion support
+pip install 'gselib[all]'         # everything
 ```
 
 ## Modules
@@ -38,6 +39,13 @@ and status-all, and wires per-process entry points for start/connect.
 Beamline logbook backed by Google Docs. Append timestamped entries, export to PDF, and share with your team in real time.
 :::
 
+:::{grid-item-card} Converters
+:link: converters
+:link-type: doc
+
+Detector image format conversion. Converts HDF5 image stacks to CBF, with support for single-frame and multi-frame files and recursive directory scanning.
+:::
+
 :::{grid-item-card} Utils
 :link: utils
 :link-type: doc
@@ -63,6 +71,7 @@ Auto-generated reference for all public classes and functions.
 cloud
 ioc
 logbook
+converters
 utils
 API Reference <autoapi/index>
 ```
