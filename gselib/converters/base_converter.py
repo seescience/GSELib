@@ -36,7 +36,7 @@ class BaseConverter(ABC):
         single = len(frames) == 1
         naming_stem = Path(output_name).stem if (output_name and not single) else basename
 
-        for i, (frame, metadata) in enumerate(frames):
+        for i, (frame, metadata) in enumerate(frames, start=1):
             if single and output_name:
                 name = output_name
             elif single:

@@ -53,15 +53,15 @@ class TestCBFConverter:
     def test_multi_frame_numbered(self, tmp_path):
         _write_hdf5(tmp_path / "f.h5", frames=3)
         out = _convert(tmp_path, "f")
-        assert (out / "f_000.cbf").exists()
         assert (out / "f_001.cbf").exists()
         assert (out / "f_002.cbf").exists()
+        assert (out / "f_003.cbf").exists()
 
     def test_multi_frame_custom_width(self, tmp_path):
         _write_hdf5(tmp_path / "f.h5", frames=2)
         out = _convert(tmp_path, "f", frame_number_width=5)
-        assert (out / "f_00000.cbf").exists()
         assert (out / "f_00001.cbf").exists()
+        assert (out / "f_00002.cbf").exists()
 
     def test_output_name_single_frame(self, tmp_path):
         _write_hdf5(tmp_path / "f.h5")
@@ -73,8 +73,8 @@ class TestCBFConverter:
         _write_hdf5(tmp_path / "f.h5", frames=2)
         out = tmp_path / "out"
         CBFConverter().convert(tmp_path, "f", "hdf5", out, output_name="result.cbf")
-        assert (out / "result_000.cbf").exists()
         assert (out / "result_001.cbf").exists()
+        assert (out / "result_002.cbf").exists()
 
     def test_file_in_subdirectory(self, tmp_path):
         (tmp_path / "sub").mkdir()
@@ -120,8 +120,8 @@ class TestCBFConverter:
     def test_metadata_written_to_cbf_header_multi_frame(self, tmp_path):
         _write_hdf5_with_attrs(tmp_path / "f.h5", frames=2, numeric={"Omega": [10.0, 20.0]})
         out = _convert(tmp_path, "f")
-        img0 = fabio.open(str(out / "f_000.cbf"))
-        img1 = fabio.open(str(out / "f_001.cbf"))
+        img0 = fabio.open(str(out / "f_001.cbf"))
+        img1 = fabio.open(str(out / "f_002.cbf"))
         contents0 = img0.header.get("_array_data.header_contents", "")
         contents1 = img1.header.get("_array_data.header_contents", "")
         assert "Omega" in contents0
@@ -154,5 +154,5 @@ class TestRunConversion:
     def test_custom_width(self, tmp_path):
         _write_hdf5(tmp_path / "s.h5", frames=2)
         CBFConverter().run(self._args(tmp_path, frame_number_width=2))
-        assert (tmp_path / "cbf" / "s_00.cbf").exists()
         assert (tmp_path / "cbf" / "s_01.cbf").exists()
+        assert (tmp_path / "cbf" / "s_02.cbf").exists()

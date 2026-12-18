@@ -53,15 +53,15 @@ class TestTIFConverter:
     def test_multi_frame_numbered(self, tmp_path):
         _write_hdf5(tmp_path / "f.h5", frames=3)
         out = _convert(tmp_path, "f")
-        assert (out / "f_000.tif").exists()
         assert (out / "f_001.tif").exists()
         assert (out / "f_002.tif").exists()
+        assert (out / "f_003.tif").exists()
 
     def test_multi_frame_custom_width(self, tmp_path):
         _write_hdf5(tmp_path / "f.h5", frames=2)
         out = _convert(tmp_path, "f", frame_number_width=5)
-        assert (out / "f_00000.tif").exists()
         assert (out / "f_00001.tif").exists()
+        assert (out / "f_00002.tif").exists()
 
     def test_output_name_single_frame(self, tmp_path):
         _write_hdf5(tmp_path / "f.h5")
@@ -73,8 +73,8 @@ class TestTIFConverter:
         _write_hdf5(tmp_path / "f.h5", frames=2)
         out = tmp_path / "out"
         TIFConverter().convert(tmp_path, "f", "hdf5", out, output_name="result.tif")
-        assert (out / "result_000.tif").exists()
         assert (out / "result_001.tif").exists()
+        assert (out / "result_002.tif").exists()
 
     def test_file_in_subdirectory(self, tmp_path):
         (tmp_path / "sub").mkdir()
@@ -120,8 +120,8 @@ class TestTIFConverter:
     def test_metadata_written_to_imagedescription_multi_frame(self, tmp_path):
         _write_hdf5_with_attrs(tmp_path / "f.h5", frames=2, numeric={"Omega": [10.0, 20.0]})
         out = _convert(tmp_path, "f")
-        img0 = Image.open(str(out / "f_000.tif"))
-        img1 = Image.open(str(out / "f_001.tif"))
+        img0 = Image.open(str(out / "f_001.tif"))
+        img1 = Image.open(str(out / "f_002.tif"))
         tag0 = img0.tag_v2.get(270, "")
         tag1 = img1.tag_v2.get(270, "")
         assert "Omega" in tag0
@@ -154,5 +154,5 @@ class TestRunConversion:
     def test_custom_width(self, tmp_path):
         _write_hdf5(tmp_path / "s.h5", frames=2)
         TIFConverter().run(self._args(tmp_path, frame_number_width=2))
-        assert (tmp_path / "tif" / "s_00.tif").exists()
         assert (tmp_path / "tif" / "s_01.tif").exists()
+        assert (tmp_path / "tif" / "s_02.tif").exists()

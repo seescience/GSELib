@@ -18,7 +18,7 @@ All commands are available under `gselib convert`.
 gselib convert --source hdf5 --target cbf --file scan001.h5
 ```
 
-Output goes to `scaon001.cbf` alongside the source by default. For multi-frame stacks, frames are numbered: `scan001_000.cbf`, `scan001_001.cbf`, and so on.
+Output goes to `scaon001.cbf` alongside the source by default. For multi-frame stacks, frames are numbered: `scan001_001.cbf`, `scan001_002.cbf`, and so on.
 
 ### Specify an output location
 
@@ -41,7 +41,7 @@ All `.h5` and `.hdf5` files in the directory are converted. Output goes to `/dat
 ### Adjust zero-padding width
 
 ```bash
-# writes scan_00000.cbf, scan_00001.cbf, ...
+# writes scan_00001.cbf, scan_00002.cbf, ...
 gselib convert --source hdf5 --target cbf --file scan.h5 --width 5
 ```
 
@@ -75,7 +75,7 @@ CBFConverter().convert(
     basename="scan001",
     source_format="hdf5",
     output_dir="/data/cbf",
-    frame_number_width=5,  # scan001_00000.cbf, scan001_00001.cbf, ...
+    frame_number_width=5,  # scan001_00001.cbf, scan001_00002.cbf, ...
 )
 
 # Use the registry to look up a converter by target format name
