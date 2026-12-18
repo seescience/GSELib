@@ -32,15 +32,16 @@ logbook = [
     "google-auth>=2.60.0",
     "python-dotenv>=1.2.4",
 ]
-all = [
-    "gselib[cloud]",
-    "gselib[converters]",
-    "gselib[logbook]",
-]
 converters = [
     "fabio",
     "h5py>=3.16.0",
     "numpy>=2.5.5",
+    "pillow>=13.0.0",
+]
+all = [
+    "gselib[cloud]",
+    "gselib[converters]",
+    "gselib[logbook]",
 ]
 
 [dependency-groups]

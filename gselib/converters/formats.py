@@ -13,6 +13,7 @@ __all__ = ["ConverterProtocol", "ConverterRegistry", "FORMAT_EXT", "FrameReaderP
 FORMAT_EXT: dict[str, list[str]] = {
     "hdf5": ["h5", "hdf5"],
     "cbf": ["cbf"],
+    "tif": ["tif", "tiff"],
 }
 
 # Reverse extension mapping
@@ -60,6 +61,7 @@ class ConverterProtocol(Protocol):
 class ConverterRegistry:
     _registry: dict[str, tuple[str, str]] = {
         "cbf": ("gselib.converters.cbf_converter", "CBFConverter"),
+        "tif": ("gselib.converters.tif_converter", "TIFConverter"),
     }
 
     @classmethod

@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.1.9] - 2026-12-17
+## [0.1.9] - 2026-12-18
 
 ### Added
 
@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added converters subpackages with convert subcommand
 - Added hdf5 dataset lookup and a frame reader protocol
 - Added CBF Converter
+- Added TIF converter
 
 ## [0.1.8] - 2026-10-19
 

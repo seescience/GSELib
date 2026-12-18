@@ -80,7 +80,7 @@ CBFConverter().convert(
 
 # Use the registry to look up a converter by target format name
 converter = ConverterRegistry.get("cbf")
-print(ConverterRegistry.supported_targets())  # ['cbf']
+print(ConverterRegistry.supported_targets())  # ['cbf', 'tif']
 ```
 
 ## Supported formats
@@ -88,3 +88,4 @@ print(ConverterRegistry.supported_targets())  # ['cbf']
 | Source | Target |
 |---|---|
 | HDF5 (`.h5`, `.hdf5`) | CBF (`.cbf`) |
+| HDF5 (`.h5`, `.hdf5`) | TIF (`.tif`, `.tiff`) |
