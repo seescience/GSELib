@@ -3,6 +3,7 @@
 import logging
 from pathlib import Path
 
+import hdf5plugin
 import h5py
 import numpy as np
 
@@ -12,6 +13,8 @@ from gselib.utils.filelock import FileLock
 __all__ = ["HDF5FrameReader"]
 
 _log = logging.getLogger(__name__)
+
+hdf5plugin.register()
 
 
 class HDF5FrameReader:
