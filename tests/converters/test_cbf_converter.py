@@ -134,6 +134,17 @@ class TestCBFConverter:
         img = fabio.open(str(out / "f.cbf"))
         assert isinstance(img.header, dict)
 
+    def test_single_frame_auto_output(self, tmp_path):
+        _write_hdf5(tmp_path / "f.h5")
+        CBFConverter().convert(tmp_path, "f", "hdf5")
+        assert (tmp_path / "f.cbf").exists()
+        assert not (tmp_path / "cbf").exists()
+
+    def test_multi_frame_auto_output(self, tmp_path):
+        _write_hdf5(tmp_path / "f.h5", frames=3)
+        CBFConverter().convert(tmp_path, "f", "hdf5")
+        assert (tmp_path / "cbf" / "f_001.cbf").exists()
+
 
 @needs_deps
 class TestRunConversion:

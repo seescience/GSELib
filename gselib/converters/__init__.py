@@ -25,7 +25,9 @@ def add_converters_subparser(subparsers) -> None:
     convert.add_argument("--source", "-s", required=True, metavar="FORMAT", help="source format, e.g. .h5 or hdf5")
     convert.add_argument("--target", "-t", required=True, metavar="FORMAT", help="target format, e.g. .cbf")
     convert.add_argument("--file", "-f", required=True, metavar="PATH", help="source file or directory")
-    convert.add_argument("--output", "-o", metavar="DIR", help="output directory or file path (default: {source_dir}/{target}/)")
+    convert.add_argument(
+        "--output", "-o", metavar="DIR", help="output directory or file path (default: {source_dir} for single frame, {source_dir}/{target}/ for multi-frame)"
+    )
     convert.add_argument("--width", "-w", type=int, default=3, metavar="N", help="zero padding width for frame index suffix (default: 3 -> _000)")
 
 
@@ -49,7 +51,7 @@ def run_converters_command(args) -> None:
         if output and _output_is_file(output=output, target=target):
             converter.convert(directory=provided_path.parent, basename=provided_path.stem, output_dir=output.parent, output_name=output.name, **kwargs)
         else:
-            converter.convert(directory=provided_path.parent, basename=provided_path.stem, output_dir=output or provided_path.parent / target, **kwargs)
+            converter.convert(directory=provided_path.parent, basename=provided_path.stem, output_dir=output, **kwargs)
 
     elif provided_path.is_dir():
         if output and _output_is_file(output=output, target=target):
@@ -60,9 +62,8 @@ def run_converters_command(args) -> None:
         if not sources:
             sys.exit(f"error: no {source} files found in {provided_path}")
 
-        out_dir = output or provided_path / target
         for source_file in sources:
-            converter.convert(directory=provided_path, basename=source_file.stem, output_dir=out_dir, **kwargs)
+            converter.convert(directory=provided_path, basename=source_file.stem, output_dir=output, **kwargs)
 
     else:
         sys.exit(f"error: {args.file!r} is not a file or directory")

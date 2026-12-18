@@ -53,7 +53,13 @@ class BaseConverter(ABC):
         _log.info(f"{cls}.write_frames: wrote {len(frames)} frame(s) to {output_dir}")
 
     def convert(
-        self, directory: Path | str, basename: str, source_format: str, output_dir: Path | str, output_name: str | None = None, frame_number_width: int = 3
+        self,
+        directory: Path | str,
+        basename: str,
+        source_format: str,
+        output_dir: Path | str | None = None,
+        output_name: str | None = None,
+        frame_number_width: int = 3,
     ) -> None:
         """Converts files matching basename in directory to the target format. Pass * as basename to convert all files."""
 
@@ -66,7 +72,6 @@ class BaseConverter(ABC):
             return None
 
         directory = Path(directory)
-        output_dir = Path(output_dir)
 
         pattern = "*" if basename == "*" else basename
         sources = sorted(f for ext in FORMAT_EXT[source_format] for f in directory.rglob(f"{pattern}.{ext}"))
@@ -75,12 +80,16 @@ class BaseConverter(ABC):
             _log.info(f"{cls}.convert: no {source_format} files found in {directory}")
             return None
 
-        output_dir.mkdir(parents=True, exist_ok=True)
-
         for src in sources:
             frames = reader(src)
             if frames:
-                self.write_frames(frames, src.stem, output_dir, output_name, frame_number_width)
+                if output_dir is None:
+                    effective_dir = directory if len(frames) == 1 else directory / self._extension
+                else:
+                    effective_dir = Path(output_dir)
+
+                effective_dir.mkdir(parents=True, exist_ok=True)
+                self.write_frames(frames, src.stem, effective_dir, output_name, frame_number_width)
 
     def run(self, args: dict) -> None:
         """Converts from a dictionary of arguments, used for subprocess dispatch."""
@@ -95,7 +104,7 @@ class BaseConverter(ABC):
             directory=args["directory"],
             basename=args["basename"],
             source_format=args["source_format"],
-            output_dir=args["output_dir"],
+            output_dir=args.get("output_dir"),
             output_name=args.get("output_name"),
             frame_number_width=int(args.get("frame_number_width", 3)),
         )

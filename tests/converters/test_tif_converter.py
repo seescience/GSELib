@@ -134,6 +134,17 @@ class TestTIFConverter:
         img = Image.open(str(out / "f.tif"))
         assert img is not None
 
+    def test_single_frame_auto_output(self, tmp_path):
+        _write_hdf5(tmp_path / "f.h5")
+        TIFConverter().convert(tmp_path, "f", "hdf5")
+        assert (tmp_path / "f.tif").exists()
+        assert not (tmp_path / "tif").exists()
+
+    def test_multi_frame_auto_output(self, tmp_path):
+        _write_hdf5(tmp_path / "f.h5", frames=3)
+        TIFConverter().convert(tmp_path, "f", "hdf5")
+        assert (tmp_path / "tif" / "f_001.tif").exists()
+
 
 @needs_deps
 class TestRunConversion:

@@ -52,7 +52,13 @@ def find_hdf5_dataset(file: h5py.File) -> np.ndarray | None:
 
 class ConverterProtocol(Protocol):
     def convert(
-        self, directory: Path | str, basename: str, source_format: str, output_dir: Path | str, output_name: str | None = None, frame_number_width: int = 3
+        self,
+        directory: Path | str,
+        basename: str,
+        source_format: str,
+        output_dir: Path | str | None = None,
+        output_name: str | None = None,
+        frame_number_width: int = 3,
     ) -> None: ...
 
     def run(self, args: dict) -> None: ...
